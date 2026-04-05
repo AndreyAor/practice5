@@ -1,0 +1,43 @@
+startDelaySeconds: 0
+ssl: false
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+
+rules:
+  - pattern: 'kafka.connect<type=connect-worker-metrics, client-id=(.+)><>([^:]+)'
+    name: kafka_connect_worker_$2
+    type: GAUGE
+    labels:
+      client_id: "$1"
+
+  - pattern: 'kafka.connect<type=connect-worker-rebalance-metrics><>([^:]+)'
+    name: kafka_connect_rebalance_$1
+    type: GAUGE
+
+  - pattern: 'kafka.connect<type=connector-metrics, connector=(.+)><>([^:]+)'
+    name: kafka_connect_connector_$2
+    type: GAUGE
+    labels:
+      connector: "$1"
+
+  - pattern: 'kafka.connect<type=connector-task-metrics, connector=(.+), task=(.+)><>([^:]+)'
+    name: kafka_connect_task_$3
+    type: GAUGE
+    labels:
+      connector: "$1"
+      task: "$2"
+
+  - pattern: 'kafka.connect<type=source-task-metrics, connector=(.+), task=(.+)><>([^:]+)'
+    name: kafka_connect_source_task_$3
+    type: GAUGE
+    labels:
+      connector: "$1"
+      task: "$2"
+
+  - pattern: 'java.lang<type=Memory><HeapMemoryUsage>(used|max|committed|init)'
+    name: jvm_memory_heap_$1_bytes
+    type: GAUGE
+
+  - pattern: 'java.lang<type=OperatingSystem><>(ProcessCpuLoad|SystemCpuLoad)'
+    name: jvm_os_$1
+    type: GAUGE

@@ -1,0 +1,11 @@
+groups:
+  - name: kafka-connect-alerts
+    rules:
+      - alert: KafkaConnectDown
+        expr: up{job="kafka-connect-host"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Kafka Connect exporter is down"
+          description: "Prometheus cannot scrape kafka-connect:9876 for more than 1 minute."
